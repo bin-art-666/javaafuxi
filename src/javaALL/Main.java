@@ -24,19 +24,26 @@ public class Main {
             list.add(arr[i]);
         }
 
-        for(int i=0;i<list.size();i++){
-            System.out.println("第"+(i+1)+"个同学的信息："+ arr[i].name);
-            System.out.println("第"+(i+1)+"个同学的信息："+ list.get(i).name);
-        }
-
+//        for(int i=0;i<list.size();i++){
+//            System.out.println("第"+(i+1)+"个同学的信息："+ arr[i].name);
+//            //System.out.println("第"+(i+1)+"个同学的信息："+ list.get(i).name);
+//        }
+        Arrays.sort(arr);
 //        System.out.println(arr[0].toString());
+
+//        for(int i=0;i<list.size();i++){
+//            System.out.println("第"+(i+1)+"个同学的信息："+ arr[i].name);
+//            //System.out.println("第"+(i+1)+"个同学的信息："+ list.get(i).name);
+//        }
+
 
         try{
             FileOutputStream fos = new FileOutputStream("src/javaALL/hello.txt");
             //System.out.println(Arrays.toString(arr));
 
+            int romsize = 2;
             for(int i=0; i<arr.length;i++){
-                String allmsg = "第" +(i+1)+ "个学生的姓名：" + arr[i].getName() + "\n";
+                String allmsg = "第" +(i+1)+ "个学生的姓名：" + arr[i].getName() +"宿舍：" + (i/romsize)+ "\n";
                 fos.write(allmsg.getBytes());
             }
 
@@ -49,4 +56,6 @@ public class Main {
     public static void sayHello(){
         System.out.println("Hello World");
     }
+
+
 }
